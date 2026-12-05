@@ -9,6 +9,14 @@ A local, privacy-first Omarchy Shell bar widget and background service for **gui
 
 ---
 
+## Screenshots
+
+| Home & Active Session | Weekly Charts |
+| --- | --- |
+| ![ZenFlow home panel](docs/screenshots/home.png) | ![ZenFlow weekly charts](docs/screenshots/charts.png) |
+
+---
+
 ## Features
 
 - **Breathing**
