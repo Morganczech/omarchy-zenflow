@@ -29,7 +29,7 @@ Ui.BarWidget {
     property bool opened: false
     property string page: ""
     readonly property var modes: ["Breathing", "Meditation", "Soundscapes", "Mindful Break"]
-    readonly property var modeIcons: ["󰲗", "◉", "♫", "◷"]
+    readonly property var modeIcons: ["󰖝", "◉", "♫", "◷"]
     readonly property var descriptions: [
         root.trLabel("Follow a timed breathing pattern."),
         root.trLabel("Set aside time for a quiet meditation."),

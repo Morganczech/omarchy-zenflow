@@ -120,7 +120,7 @@ Column {
                     required property string modelData
                     width: (quickBreakRow.width - quickBreakRow.spacing) / 2
                     text: view.trLabel(modelData)
-                    iconText: modelData === "Stretch" ? "󰳟" : "󰈈"
+                    iconText: modelData === "Stretch" ? "󰜎" : "󰈈"
                     bordered: true
                     focusable: true
                     onClicked: view.breaks.startBreak(modelData)
@@ -133,7 +133,7 @@ Column {
             leftAlign: true
             bordered: true
             focusable: true
-            iconText: "󰲗"
+            iconText: "󰖝"
             text: view.trLabel("Breathe for 1 minute")
             enabled: !view.breaks?.inSession
             onClicked: if (view.breaks.breathe(false)) view.host.page = "Breathing"
