@@ -74,6 +74,7 @@ const czech = {
     "Next": "Další",
     "No audio output is available.": "Zvukový výstup není dostupný.",
     "No new supported tracks.": "Žádné nové podporované skladby.",
+    "No tracks in this library.": "V této knihovně nejsou skladby.",
     "Now playing: %1": "Právě hraje: %1",
     "Off": "Vypnuto",
     "Open ZenFlow on": "Výchozí stránka",
@@ -133,7 +134,29 @@ const czech = {
     "Import sound pack": "Přidat zvukový balíček",
     "Choose a pack folder containing LICENSE.md and supported tracks.": "Vyber složku balíčku se souborem LICENSE.md a podporovanými skladbami.",
     "More": "Další záznamy",
-    "History": "Historie"
+    "History": "Historie",
+    "Mindful workspace": "Prostor pro klid a soustředění",
+    "Active session": "Aktivní relace",
+    "Selected": "Vybráno",
+    "Now playing": "Právě hraje",
+    "Every %1 min": "Každých %1 min",
+    "%1 tracks": "Skladeb: %1",
+    "%1 s / cycle": "%1 s / cyklus",
+    "Cycle": "Cyklus",
+    "Hold": "Zádrž",
+    "New pattern": "Nové cvičení",
+    "Edit pattern": "Upravit cvičení",
+    "General": "Obecné",
+    "Schedule": "Plánování",
+    "Quick start": "Rychlá volba",
+    "Manage library": "Spravovat knihovnu",
+    "Add files or a folder to start listening.": "Přidej soubory nebo složku a pusť si poslech.",
+    "Remove track": "Odebrat skladbu",
+    "Sessions": "Cvičení",
+    "This week": "Tento týden",
+    "Recorded sessions: %1": "Uložená cvičení: %1",
+    "Esc · Exit": "Esc · Ukončit",
+    "Sleep %1": "Vypnutí za %1"
 }
 
 function translate(language, key) {

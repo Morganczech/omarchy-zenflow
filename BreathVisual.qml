@@ -23,21 +23,80 @@ Canvas {
         ctx.fillStyle = fill
         ctx.fill()
     }
+    function circle(ctx, size) {
+        const cx = size / 2
+        const cy = size / 2
+        // Outer guide ring
+        ctx.save()
+        ctx.globalAlpha = 0.20
+        ctx.strokeStyle = track
+        ctx.beginPath()
+        ctx.arc(cx, cy, size * 0.46, 0, Math.PI * 2)
+        ctx.stroke()
+        // Soft breathing halo
+        const outerR = size * (0.23 + 0.23 * fullness)
+        ctx.globalAlpha = 0.22
+        disk(ctx, cx, cy, outerR, accent)
+        // Main breathing orb
+        ctx.globalAlpha = 0.92
+        disk(ctx, cx, cy, size * (0.16 + 0.21 * fullness), accent)
+        // Subtle luminous core
+        ctx.globalAlpha = 0.35
+        disk(ctx, cx, cy, size * (0.07 + 0.06 * fullness), track)
+        ctx.restore()
+    }
     function box(ctx, size) {
         const edge = size * 0.72
         const start = (size - edge) / 2
+        const end = start + edge
+        ctx.save()
+        ctx.lineCap = "round"
+        ctx.lineJoin = "round"
+        // Base guide square
+        ctx.globalAlpha = 0.24
+        ctx.strokeStyle = track
         ctx.strokeRect(start, start, edge, edge)
+
         const travel = outlineProgress * 4
         const side = Math.floor(travel) % 4
         const part = travel % 1
         const x = [part, 1, 1 - part, 0][side]
         const y = [0, part, 1, 1 - part][side]
-        disk(ctx, start + x * edge, start + y * edge, size * 0.055, accent)
+        const px = start + x * edge
+        const py = start + y * edge
+
+        // Active trail along traversed edges
+        ctx.globalAlpha = 0.85
+        ctx.strokeStyle = accent
+        ctx.beginPath()
+        ctx.moveTo(start, start)
+        if (side >= 1) ctx.lineTo(end, start)
+        if (side >= 2) ctx.lineTo(end, end)
+        if (side >= 3) ctx.lineTo(start, end)
+        ctx.lineTo(px, py)
+        ctx.stroke()
+
+        // Glow + bead
+        ctx.globalAlpha = 0.24
+        disk(ctx, px, py, size * 0.095, accent)
+        ctx.globalAlpha = 1
+        disk(ctx, px, py, size * 0.052, accent)
+        ctx.restore()
     }
     function wave(ctx, size) {
         const duration = phases.reduce((sum, n) => sum + n, 0)
         const x = seconds => size * (0.06 + 0.88 * seconds / duration)
         const y = amplitude => size * (0.80 - 0.60 * amplitude)
+        const before = phases.slice(0, phase).reduce((sum, n) => sum + n, 0)
+        const nowSeconds = before + phases[phase] * fraction
+        const px = x(nowSeconds)
+        const py = y(fullness)
+
+        ctx.save()
+        ctx.lineCap = "round"
+        ctx.lineJoin = "round"
+
+        // Soft fill under full curve
         let offset = 0
         ctx.beginPath()
         ctx.moveTo(x(0), y(0))
@@ -49,26 +108,73 @@ Canvas {
             }
             offset += phases[i]
         }
+        ctx.globalAlpha = 0.30
+        ctx.strokeStyle = track
         ctx.stroke()
-        const before = phases.slice(0, phase).reduce((sum, n) => sum + n, 0)
-        disk(ctx, x(before + phases[phase] * fraction), y(fullness), size * 0.05, accent)
+
+        ctx.lineTo(x(duration), y(0))
+        ctx.closePath()
+        ctx.globalAlpha = 0.10
+        ctx.fillStyle = accent
+        ctx.fill()
+
+        // Active elapsed curve
+        offset = 0
+        ctx.beginPath()
+        ctx.moveTo(x(0), y(0))
+        for (let i = 0; i < phase; ++i) {
+            if (!phases[i]) continue
+            for (let step = 1; step <= 16; ++step) {
+                const f = step / 16
+                ctx.lineTo(x(offset + phases[i] * f), y(level(i, f)))
+            }
+            offset += phases[i]
+        }
+        if (phases[phase] > 0) {
+            for (let step = 1; step <= 16; ++step) {
+                const f = fraction * (step / 16)
+                ctx.lineTo(x(offset + phases[phase] * f), y(level(phase, f)))
+            }
+        }
+        ctx.globalAlpha = 0.90
+        ctx.strokeStyle = accent
+        ctx.stroke()
+
+        // Glow + bead
+        ctx.globalAlpha = 0.24
+        disk(ctx, px, py, size * 0.088, accent)
+        ctx.globalAlpha = 1
+        disk(ctx, px, py, size * 0.048, accent)
+        ctx.restore()
     }
     function bloom(ctx, size) {
+        ctx.save()
         ctx.translate(size / 2, size / 2)
-        ctx.globalAlpha = 0.55
-        const reach = size * (0.06 + fullness * 0.19)
-        const radius = size * (0.10 + fullness * 0.10)
+        // Outer phase guide track
+        ctx.globalAlpha = 0.18
+        ctx.strokeStyle = track
+        ctx.beginPath()
+        ctx.arc(0, 0, size * 0.46, 0, Math.PI * 2)
+        ctx.stroke()
+        // Outer phase progress arc
+        ctx.globalAlpha = 0.9
+        ctx.strokeStyle = accent
+        ctx.lineCap = "round"
+        ctx.beginPath()
+        ctx.arc(0, 0, size * 0.46, -Math.PI / 2, -Math.PI / 2 + fraction * 2 * Math.PI)
+        ctx.stroke()
+
+        // Petals
+        ctx.globalAlpha = 0.44
+        const reach = size * (0.06 + fullness * 0.18)
+        const radius = size * (0.095 + fullness * 0.095)
         for (let i = 0; i < 6; ++i) {
             disk(ctx, 0, -reach, radius, accent)
             ctx.rotate(Math.PI / 3)
         }
-        ctx.globalAlpha = 1
-        disk(ctx, 0, 0, radius * 0.55, accent)
-        // The flower holds its size during a breath hold. The outer arc
-        // continues to show elapsed time within the current phase.
-        ctx.beginPath()
-        ctx.arc(0, 0, size * 0.47, -Math.PI / 2, -Math.PI / 2 + fraction * 2 * Math.PI)
-        ctx.stroke()
+        ctx.globalAlpha = 0.95
+        disk(ctx, 0, 0, radius * 0.56, accent)
+        ctx.restore()
     }
     onStyleNameChanged: requestPaint()
     onAccentChanged: requestPaint()
@@ -83,10 +189,10 @@ Canvas {
         const size = Math.min(width, height)
         ctx.translate((width - size) / 2, (height - size) / 2)
         ctx.strokeStyle = track
-        ctx.lineWidth = Math.max(1, size * 0.025)
+        ctx.lineWidth = Math.max(1.5, size * 0.025)
         if (styleName === "Box") box(ctx, size)
         else if (styleName === "Wave") wave(ctx, size)
         else if (styleName === "Bloom") bloom(ctx, size)
-        else disk(ctx, size / 2, size / 2, size * (0.22 + 0.25 * fullness), accent)
+        else circle(ctx, size)
     }
 }
