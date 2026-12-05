@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "gruut.zenflow",
+  "name": "ZenFlow",
+  "version": "0.7.0",
+  "author": "Morganczech",
+  "license": "MIT",
+  "description": "A local workspace for breathing, meditation, soundscapes and mindful breaks.",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Launcher.qml",
+    "service": "Service.qml"
+  },
+  "barWidget": {
+    "displayName": "ZenFlow",
+    "category": "Wellness",
+    "defaultSection": "right",
+    "allowMultiple": false
+  },
+  "keepLoaded": true
+}
